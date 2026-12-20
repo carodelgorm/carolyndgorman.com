@@ -1,0 +1,1450 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Crisis-Related Mental Health and Homelessness Pathways</title>
+<meta name="claude:search" content="Interactive explainer of how people in crisis move through Texas mental health, homelessness, and criminal justice systems. Four tabs cover affected populations, pathways to care, the court process with competency restoration, and treatment settings with capacity gaps. Clickable flowcharts and detail popups; also called the Texas policy pathways explorer.">
+<style>
+  body { margin: 0; background: #FFFFFF; }
+</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.263.1/dist/umd/lucide-react.min.js"></script>
+<script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState } = React;
+const __LR = window.LucideReact || window.lucideReact || {};
+const __LV = (window.lucide && window.lucide.icons) || {};
+const __kebab = (n) => n.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+const __fromData = (name) => {
+  const data = __LV[name] || __LV[__kebab(name)];
+  if (!data || !Array.isArray(data)) return null;
+  return function LucideShim(props) {
+    const { size = 24, color = "currentColor", style, className, ...rest } = props || {};
+    return (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24"
+        fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"
+        style={style} className={className} {...rest}>
+        {data.map((node, i) => React.createElement(node[0], { key: i, ...node[1] }))}
+      </svg>
+    );
+  };
+};
+const __icon = (n) => __LR[n] || __fromData(n) || ((props) => <span aria-hidden="true"></span>);
+const Tent = __icon("Tent");
+const Siren = __icon("Siren");
+const Stethoscope = __icon("Stethoscope");
+const DoorOpen = __icon("DoorOpen");
+const Building2 = __icon("Building2");
+const Gavel = __icon("Gavel");
+const Landmark = __icon("Landmark");
+const Scale = __icon("Scale");
+const Users = __icon("Users");
+const ChevronDown = __icon("ChevronDown");
+const ChevronUp = __icon("ChevronUp");
+const X = __icon("X");
+const ArrowRight = __icon("ArrowRight");
+const Info = __icon("Info");
+const ArrowDown = __icon("ArrowDown");
+const Repeat = __icon("Repeat");
+const Home = __icon("Home");
+const ArrowUpRight = __icon("ArrowUpRight");
+const MousePointerClick = __icon("MousePointerClick");
+
+
+/* ---------------------------------------------------------------------- */
+/* Pure-CSS org-chart tree styling                                        */
+/* ---------------------------------------------------------------------- */
+const treeCss = `
+.org-tree, .org-tree ul { display:flex; justify-content:center; }
+.org-tree { padding: 4px 0; }
+.org-tree ul { padding-top: 28px; position: relative; }
+.org-tree li {
+  flex: 0 0 auto; list-style: none; text-align: center;
+  position: relative; padding: 28px 14px 0 14px; min-width: 150px; max-width: 220px;
+}
+.org-tree li::before, .org-tree li::after {
+  content: ''; position: absolute; top: 0; right: 50%;
+  border-top: 1.5px solid var(--tree-line, #AEB0B7);
+  width: 50%; height: 28px;
+}
+.org-tree li::after { right: auto; left: 50%; border-left: 1.5px solid var(--tree-line, #AEB0B7); }
+.org-tree li:only-child::after, .org-tree li:only-child::before { display: none; }
+.org-tree li:only-child { padding-top: 0; }
+.org-tree li:first-child::before, .org-tree li:last-child::after { border: 0 none; }
+.org-tree li:last-child::before { border-right: 1.5px solid var(--tree-line, #AEB0B7); }
+.org-tree ul ul::before {
+  content: ''; position: absolute; top: 0; left: 50%;
+  border-left: 1.5px solid var(--tree-line, #AEB0B7); width: 0; height: 28px;
+}
+.org-tree > li { padding-top: 0; }
+.org-tree > li::before, .org-tree > li::after { display: none; }
+`;
+
+/* ---------------------------------------------------------------------- */
+/* Global UI styling — hover, focus, motion, brand slash geometry         */
+/* ---------------------------------------------------------------------- */
+const uiCss = `
+.mi-card { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.mi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(32,34,46,.10); border-color: #2C48DC !important; }
+.mi-card-gap:hover { border-color: #FF8000 !important; }
+.mi-card:hover .mi-card-arrow { color: #2C48DC; }
+.mi-card-arrow { color: #AEB0B7; transition: color .16s ease; flex-shrink: 0; }
+.mi-node { transition: transform .16s ease, box-shadow .16s ease; }
+.mi-node:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(32,34,46,.12); }
+.mi-btn { border: none; cursor: pointer; font-weight: 700; color: #fff; font-family: Arial, sans-serif;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: background .16s ease; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 26px; font-size: 14px; }
+.mi-btn-blue { background: #2C48DC; } .mi-btn-blue:hover { background: #1F38BC; }
+.mi-btn-orange { background: #FF8000; } .mi-btn-orange:hover { background: #E06F00; }
+.mi-tab { cursor: pointer; transform: skewX(-10deg); border: 1.5px solid #E1E6FA; background: #fff;
+  padding: 8px 16px; transition: background .16s ease, border-color .16s ease; }
+.mi-tab-inner { transform: skewX(10deg); display: flex; align-items: center; gap: 6px;
+  font-weight: 700; font-size: 13px; font-family: Arial, sans-serif; white-space: nowrap; }
+.mi-tab:hover { background: #F0F3FF; }
+.mi-tab-active, .mi-tab-active:hover { background: #2C48DC; border-color: #2C48DC; }
+.mi-fade { animation: miFade .22s ease; }
+@keyframes miFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mi-card:focus-visible, .mi-node:focus-visible, .mi-btn:focus-visible, .mi-tab:focus-visible {
+  outline: 2px solid #FF8000; outline-offset: 2px; }
+.mi-main-grid { padding: 28px 36px; max-width: 1160px; margin: 0 auto; }
+.mi-grid-2 { display: grid; grid-template-columns: 1fr 1fr; }
+.mi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 980px) {
+  .mi-grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .mi-grid-2, .mi-grid-3 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mi-card, .mi-node, .mi-btn, .mi-tab, .mi-fade { transition: none !important; animation: none !important; }
+  .mi-card:hover, .mi-node:hover { transform: none; }
+}
+`;
+
+/* Keyboard support for clickable non-button elements */
+const pressable = (fn) => ({
+  role: "button",
+  tabIndex: 0,
+  onKeyDown: (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fn();
+    }
+  },
+});
+
+/* "Click any box" hint — MI Cyan, a data color not otherwise used in the app */
+function ClickHint() {
+  return (
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 6,
+        color: "#2FA8FF",
+        fontFamily: sans,
+        fontWeight: 700,
+        fontSize: 13,
+        marginBottom: 14,
+      }}
+    >
+      <MousePointerClick size={15} /> Click any box for full detail
+    </div>
+  );
+}
+
+/* Brand-style numbered section eyebrow: "2.0 / PATHWAYS TO CARE" */
+function Eyebrow({ num, children }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "baseline",
+        gap: 8,
+        borderBottom: "1px solid #E1E6FA",
+        paddingBottom: 8,
+        marginBottom: 16,
+      }}
+    >
+      <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 13, color: "#20222E" }}>{num}</span>
+      <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 13, color: "#2C48DC" }}>/</span>
+      <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 11.5, letterSpacing: 1.4, color: "#AEB0B7", textTransform: "uppercase" }}>
+        {children}
+      </span>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------------- */
+/* TOKENS — Manhattan Institute brand                                     */
+/* ---------------------------------------------------------------------- */
+const C = {
+  blue: "#2C48DC",
+  darkBlue: "#1F38BC",
+  slate: "#20222E",
+  sky: "#E8ECFC",
+  skyDark: "#E1E6FA",
+  skyLight: "#F0F3FF",
+  orange: "#FF8000",
+  grey: "#AEB0B7",
+  aqua: "#0BA39A",
+  purple: "#CA51F4",
+  white: "#FFFFFF",
+};
+
+const serif = `'Georgia', 'Le Monde Livre Pro', serif`;
+const sans = `'Arial', 'GT America', -apple-system, sans-serif`;
+
+/* ---------------------------------------------------------------------- */
+/* CONTENT — population                                                   */
+/* ---------------------------------------------------------------------- */
+const populationGroups = [
+  {
+    id: "smi_idd",
+    label: "Serious mental illness (SMI) or IDD",
+    note: "May meet danger or competency threshold",
+    color: C.orange,
+    description:
+      "People with a diagnosed serious mental illness (such as schizophrenia or bipolar disorder) or an intellectual/developmental disability. This is the group most likely to be found incompetent to stand trial or to qualify for civil commitment, because their condition can directly impair their ability to understand a legal proceeding or to safely live independently.",
+  },
+  {
+    id: "sud",
+    label: "Substance use disorder (SUD)",
+    note: "Without a separate SMI diagnosis",
+    color: C.aqua,
+    description:
+      "People whose primary condition is substance use, without a co-occurring serious mental illness. SUD alone rarely meets the legal bar for incompetence or civil commitment in Texas, so this group is more likely to move through the ordinary criminal process than into the forensic mental health system. While SMI and addiction are often co-occurring, it can be useful to consider these as separate populations. For drug users, public disorder is reduced through sobriety, drug prohibition, and law enforcement. For SMI, public disorder is reduced through medication continuity and support services.",
+  },
+  {
+    id: "offender",
+    label: "Ordinary offender",
+    note: "Public disorder or offense, not MI-driven",
+    color: C.blue,
+    description:
+      "People cited or arrested for public-order offenses (trespassing, public intoxication, etc.) whose conduct is not attributable to a mental health condition. They may still be homeless or low-income, but their case moves through the criminal system the way any other defendant's would. Maintaining a law-and-order approach is important for decreasing public disorder by ordinary offenders: laws not perceived to be enforced are broken, and confinement in jail or prison — particularly for repeat and violent offenders — is an effective approach for reducing public safety threats.",
+  },
+  {
+    id: "any_health",
+    label: "Any health or mental health issue",
+    note: "Not impaired enough to be found IST",
+    color: C.slate,
+    description:
+      "The broadest group: anyone with a health or behavioral health issue of any severity, including people whose symptoms are real but not severe enough to be found incompetent to stand trial (IST). Legislators often assume everyone in this system has a severe, disqualifying illness — most don't.",
+  },
+];
+
+/* ---------------------------------------------------------------------- */
+/* CONTENT — tier 2: community contact / entry points                     */
+/* ---------------------------------------------------------------------- */
+const entryPoints = [
+  {
+    id: "encampment",
+    label: "Homeless encampment",
+    icon: Tent,
+    who: "People living unsheltered, often already known to outreach workers or patrol officers in the area.",
+    what: "An outreach team or officer makes contact. If the person appears to be an immediate danger to themselves or others, or unable to care for themselves, they can be taken for an emergency mental health evaluation. Most encounters end without any system involvement at all.",
+  },
+  {
+    id: "police",
+    label: "Police",
+    icon: Siren,
+    who: "Anyone a patrol officer encounters who is in crisis, causing a disturbance, or has an outstanding offense.",
+    what: "The officer chooses among three paths: arrest (criminal track), an emergency detention for a psychiatric evaluation (civil track), or de-escalation with no further action. This decision point is one of the biggest forks in the entire system.",
+    involved: ["Patrol officer", "Dispatcher", "Crisis intervention team (where available)"],
+  },
+  {
+    id: "ambulance",
+    label: "Ambulance / EMT",
+    icon: Stethoscope,
+    who: "People experiencing a medical or psychiatric emergency serious enough to prompt a 911 call.",
+    what: "EMS stabilizes the person and transports them for evaluation. EMS cannot initiate an emergency detention itself — under Texas law, detention must be initiated by a peace officer or through a magistrate's warrant; EMS may transport a detained person at an officer's request. This is a medical, not a criminal, point of entry.",
+  },
+  {
+    id: "walkin",
+    label: "Walk-in (self)",
+    icon: DoorOpen,
+    who: "People who seek help on their own, or family members seeking help on their behalf.",
+    what: "A voluntary or civil entry point — no law enforcement involvement. The person is screened and connected to whatever level of care they need, from outpatient services up to inpatient admission.",
+  },
+  {
+    id: "er",
+    label: "ER transfer",
+    icon: Building2,
+    who: "People brought to a hospital emergency department for an unrelated medical crisis, where a psychiatric need is then identified.",
+    what: "The ER stabilizes the immediate medical issue, then transfers the person for a psychiatric evaluation if needed. Like walk-in, this is a civil, not criminal, pathway.",
+  },
+  {
+    id: "jail",
+    label: "Jail, via court",
+    icon: Gavel,
+    who: "People who have already been arrested and booked into county jail on a criminal charge.",
+    what: "A judge, prosecutor, or defense counsel raises a competency question. This is the single doorway from the criminal justice system into the forensic mental health system — everything downstream is covered in the court process below.",
+    involved: ["County sheriff's office (custody)", "Magistrate judge", "Prosecuting attorney (DA)", "Defense counsel"],
+    leadsToCourt: true,
+  },
+];
+
+const alsoAvailable = [
+  {
+    id: "private_psych",
+    label: "Private psychiatric hospital",
+    description:
+      "Serves voluntary or civilly-committed patients. Private psychiatric hospitals are specialty hospitals that primarily treat mental disorders and typically provide acute, short-term care. Lengths of stay are shorter in private psychiatric hospitals than state hospitals. Texas law expressly permits a judge or magistrate to issue an order of protected custody for someone facing criminal charges, provided that the ordinary criteria for detention are satisfied and the administrator of the designated facility agrees to accept the individual. A court generally cannot compel a private psychiatric hospital to accept a patient.",
+  },
+  {
+    id: "acute_care",
+    label: "General hospital",
+    description:
+      "Stabilizes medical crises, including psychiatric ones, but is not equipped or licensed for longer-term inpatient psychiatric care. General hospitals provide acute, short-term care in both emergency departments and, where they are available, psychiatric units. General hospitals are not specialty hospitals and primarily serve non-psychiatric patients. Psychiatric units, if they exist in general hospitals, are a small share of the hospitals' overall beds.",
+  },
+  {
+    id: "outpatient",
+    label: "Outpatient clinic",
+    description:
+      "Community-based treatment for people who don't need — or no longer need — an inpatient level of care. Many individuals with serious mental illness can be adequately treated by outpatient clinics with enough engagement and oversight — but that level of support isn't always available. Outpatient clinics primarily serve patients who are less acute and less complex than those with serious mental illness.",
+  },
+];
+
+/* ---------------------------------------------------------------------- */
+/* CONTENT — tier 3: court process tree                                   */
+/* colorType: 'flow' (moving toward a state hospital bed) | 'closed'      */
+/* ---------------------------------------------------------------------- */
+const criminalTree = {
+  id: "criminal_root",
+  label: "Criminal court",
+  subtitle: "Takes place while in jail custody",
+  icon: Gavel,
+  who: "Anyone formally charged with a crime.",
+  what: "The case proceeds through the ordinary criminal process unless someone raises a competency question or the defendant is found not guilty by reason of insanity.",
+  children: [
+    {
+      id: "sentenced",
+      label: "Sentenced",
+      colorType: "closed",
+      terminal: "Case closed",
+      who: "Defendants who are convicted and sentenced to county or state incarceration.",
+      what: "The case proceeds through sentencing like any other criminal case; the person serves their sentence.",
+      why: "More likely for a serious offense, a significant prior record, or when the judge finds no basis to believe the person's conduct was driven by an untreated health condition.",
+    },
+    {
+      id: "fine",
+      label: "Fine",
+      colorType: "closed",
+      terminal: "Case closed",
+      who: "Defendants whose offense is resolved with a monetary penalty.",
+      what: "The case concludes without incarceration or further mental health involvement.",
+      why: "Typical for low-level, first-time, or fine-only offenses (such as many Class C misdemeanors) where incarceration isn't statutorily required and the person's ability to pay is considered.",
+    },
+    {
+      id: "dismissed_crim",
+      label: "Dismissed",
+      colorType: "closed",
+      terminal: "Case closed",
+      who: "Defendants whose case is dropped by the prosecutor or the court.",
+      what: "No conviction, no sentence — the case simply ends. This can happen with or without a competency question ever having been raised.",
+      why: "Common when evidence is weak, a victim or witness won't cooperate, or the person completes a pretrial diversion program. Dismissal is also just a way to deal with the overwhelming number of charges that the system can't possibly individually adjudicate. When a competency question has also been raised — often for a low-level offense — a judge or prosecutor may dismiss the criminal case outright rather than spend weeks on formal evaluation and restoration, and rely on the civil commitment process to address the person's treatment needs directly.",
+    },
+    {
+      id: "competency_question",
+      label: "Competency question",
+      subtitle: "Raised by any party",
+      colorType: "flow",
+      link: "dismissed_crim",
+      linkLabel: "can also be dismissed",
+      who: "Defendants whose behavior, statements, or history lead the judge, prosecutor, or their own defense attorney to doubt they understand the proceedings against them or can assist in their own defense.",
+      what: "Under Dusky v. United States, a defendant must have a rational and factual understanding of the proceedings and be able to consult with their lawyer. Raising the question pauses the criminal case and triggers an evaluation. Not everyone for whom the question is raised ends up needing restoration — and not every case with a competency question survives to a full evaluation, either (see Dismissed).",
+      why: "Often raised because of documented psychiatric history, an IDD diagnosis, or the defendant's own confused or nonresponsive behavior in court. Defense counsel may also raise it strategically.",
+      involved: ["Trial judge", "Prosecuting attorney (DA)", "Defense counsel"],
+      children: [
+        {
+          id: "competency_eval",
+          label: "Competency evaluation",
+          subtitle: "Not equivalent to treatment",
+          colorType: "flow",
+          who: "Anyone whose competency has been questioned and whose case proceeds toward a formal evaluation.",
+          what: "A qualified evaluator assesses whether the defendant currently understands the proceedings — a narrow, specific legal question. Not everyone evaluated is found to need restoration: if the defendant is evaluated and found competent, the criminal case simply proceeds. This is not the same as diagnosing or treating a mental illness broadly; someone can be mentally ill and still competent, or have their competency questioned for reasons other than mental illness (e.g., IDD, dementia).",
+          involved: ["Court-appointed forensic evaluator (psychiatrist or psychologist)"],
+          children: [
+            {
+              id: "case_proceeds",
+              label: "Case proceeds",
+              subtitle: "Found competent",
+              colorType: "closed",
+              who: "Defendants evaluated and found competent.",
+              what: "The criminal case picks up exactly where it left off — from here the defendant can be sentenced, fined, or have the case dismissed, like any other defendant.",
+              why: "The evaluator found the defendant understands the charges and can work with their attorney — competency doesn't require good mental health, just enough functional understanding to participate in their own defense.",
+            },
+            {
+              id: "competency_restoration",
+              label: "Competency restoration",
+              subtitle: "Found incompetent — restoration ordered",
+              colorType: "flow",
+              link: "tier4",
+              linkLabel: "inpatient treatment",
+              who: "Defendants found incompetent to stand trial (IST). Restoration is a separate step from evaluation — the evaluation answers whether restoration is needed; restoration is the service that follows.",
+              what: "Texas law requires an attempt to restore the defendant to competency — teaching them the specific legal understanding they're missing — before the criminal case can proceed. This is competency restoration, not general psychiatric treatment. In practice, the person often waits in county jail or the community for a forensic hospital bed before restoration can even begin; a 2024 State Auditor's Office report found that many defendants wait weeks or months, often without meaningful treatment.",
+              why: "The evaluator found the defendant's symptoms — such as active psychosis, severe cognitive impairment, or a significant IDD-related limitation — currently prevent them from understanding the proceedings or assisting counsel.",
+              involved: ["HHSC forensic bed coordinator", "County jail mental health staff"],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "ngri_verdict",
+      label: "NGRI verdict",
+      subtitle: "Not guilty by reason of insanity",
+      colorType: "flow",
+      who: "Defendants who, at the time of the offense, could not distinguish right from wrong because of a severe mental illness — a much higher bar than incompetency, and decided at trial rather than before it.",
+      what: "NGRI is a distinct criminal pathway, not a branch of the competency process. It results in acquittal on the underlying charge, paired with commitment rather than punishment.",
+      why: "Raised as a defense strategy when there's strong documented evidence of severe psychiatric illness at the time of the offense — a harder standard to meet than incompetency, so it's used far less often.",
+      involved: ["Trial judge", "Jury (or judge in a bench trial)", "Prosecuting attorney (DA)", "Defense counsel"],
+      children: [
+        {
+          id: "ngri_commitment",
+          label: "NGRI commitment",
+          subtitle: "To state hospital; capped at the max sentence",
+          colorType: "flow",
+          link: "hospital",
+          who: "Defendants acquitted by reason of insanity and committed for treatment.",
+          what: "Commitment is renewed annually and cannot exceed, cumulatively, the maximum sentence for the offense the person was charged with. Once that cap is reached, any further confinement requires a separate civil commitment. Continues below in State hospital & outcomes →",
+        },
+      ],
+    },
+  ],
+};
+
+const civilTree = {
+  id: "civil_root",
+  label: "Civil court",
+  icon: Scale,
+  who: "Anyone whose commitment is sought for treatment reasons, independent of any criminal charge.",
+  what: "Civil commitment is not a punishment and does not require a crime — it requires proof that the person is a danger to themselves or others, or unable to care for themselves (grave disability).",
+  children: [
+    {
+      id: "civil_petition",
+      label: "Civil commitment petition",
+      subtitle: "Filed by a qualified petitioner",
+      colorType: "flow",
+      who: "A physician, family member, or other qualified petitioner who believes someone meets Texas's civil commitment standard.",
+      what: "Filing the petition triggers a court process, separate from and independent of any criminal proceeding. After the application is filed, the court must appoint counsel within 24 hours and hold the commitment hearing within 14 days; if the person is detained under a protective-custody order, a preliminary probable-cause hearing must occur within 72 hours of detention. The person can be lost track of within that time frame and intervention fails to happen.",
+      why: "Often filed after repeated crisis contacts, at a hospital's discharge planning stage, or when a family member can no longer manage a loved one's safety at home.",
+      involved: ["Petitioner (often a physician or family member)", "County or probate judge"],
+      children: [
+        {
+          id: "civil_hearing",
+          label: "Civil commitment hearing",
+          subtitle: "Judge orders evaluation",
+          colorType: "flow",
+          who: "The subject of the petition.",
+          what: "A judge reviews clinical evidence and decides whether the legal standard for commitment is met. Texas permits civil commitment when mental illness makes a person dangerous to self or others, or so impaired that they cannot meet basic needs or make an informed treatment decision.",
+          involved: ["County or probate judge", "Attorney ad litem (represents the person)", "Examining physician"],
+          children: [
+            {
+              id: "not_committed",
+              label: "Not committed",
+              colorType: "closed",
+              terminal: "Case closed",
+              who: "—",
+              what: "The person is not committed and the case ends, though they may still pursue voluntary treatment.",
+              why: "The clinical evidence may not meet Texas's dangerousness or grave-disability standard — a real illness isn't always sufficient on its own without evidence of imminent risk.",
+            },
+            {
+              id: "committed",
+              label: "Committed",
+              subtitle: "To state hospital",
+              colorType: "flow",
+              link: "hospital",
+              what: "Continues below in State hospital & outcomes →",
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+const hospitalOutcomes = {
+  id: "state_hospital",
+  label: "State hospital",
+  subtitle: "Limited capacity",
+  who: "Anyone arriving via NGRI commitment, civil commitment, or a restored competency bed — forensic and civil admissions draw from the same limited pool of beds.",
+  what: "This shared capacity is a core driver of Texas's forensic waitlist: a bed used for restoration is a bed unavailable for civil commitment, and vice versa.",
+  children: [
+    {
+      id: "restored",
+      label: "Restored",
+      subtitle: "Returns to criminal court",
+      colorType: "closed",
+      link: "criminal",
+      linkLabel: "back to criminal court",
+      who: "Defendants who regain competency during restoration.",
+      what: "The case resumes in the criminal track above exactly where it left off — a loop back into the criminal court branch, not a new outcome.",
+      loopNote: "Competency can be lost again before trial — due to a psychiatric relapse, a new injury, or simply the passage of time. If that happens, the competency question can be raised again, restarting the evaluation-and-restoration cycle from the top.",
+    },
+    {
+      id: "not_restored",
+      label: "Not restored",
+      subtitle: "Maximum time limit reached",
+      colorType: "flow",
+      who: "Defendants who do not regain competency within the statutory time limit.",
+      what: "Under Jackson v. Indiana, a state cannot indefinitely commit someone solely on the basis of trial incompetence. Texas must either dismiss the charges or pursue a civil commitment.",
+      why: "Happens when the person's underlying condition (e.g., a static IDD diagnosis, or a severe and treatment-resistant illness) simply doesn't respond to restoration efforts within the time the law allows.",
+      children: [
+        {
+          id: "charges_dismissed",
+          label: "Charges dismissed",
+          colorType: "closed",
+          terminal: "Case closed",
+          what: "The criminal case ends. The person may still be released, or referred for voluntary or civil services.",
+          why: "More likely for a lower-level charge, where continuing to pursue prosecution — or a civil commitment — isn't seen as proportionate or necessary.",
+        },
+        {
+          id: "civil_considered",
+          label: "Civil commitment considered",
+          subtitle: "Under Jackson v. Indiana",
+          colorType: "flow",
+          link: "civil",
+          what: "Moves into the civil commitment track above — a new, independent civil proceeding, not a continuation of the criminal case.",
+          why: "More likely when the person's condition still appears to meet the danger or grave-disability standard, independent of whatever the original criminal charge was.",
+        },
+      ],
+    },
+  ],
+};
+
+/* ---------------------------------------------------------------------- */
+/* CONTENT — tier 4: purpose (why) crossed with setting (inpatient/       */
+/* outpatient). Purpose is the primary grouping — it's the axis that      */
+/* keeps competency restoration visually and legally distinct from        */
+/* civil commitment and from ordinary voluntary treatment.                */
+/* ---------------------------------------------------------------------- */
+const purposeCategories = [
+  {
+    id: "restoration",
+    label: "Competency restoration",
+    tagline: "Purpose: continue the trial — not to treat illness",
+    color: C.blue,
+    description:
+      "The legal bar here is narrow and specific: does the defendant currently understand the proceedings and can they assist their attorney? Under Dusky v. United States, that's the whole test. Full recovery isn't required, and someone can be restored to competency while still seriously mentally ill. Restoration ends the moment the trial can proceed — it is not a mental health treatment program, and it has no independent goal beyond that.",
+    settings: [
+      {
+        id: "state_psych_restoration",
+        label: "State hospital",
+        setting: "Inpatient",
+        icon: Landmark,
+        note: "Forensic restoration bed",
+        who: "IST defendants ordered into inpatient restoration.",
+        what: "Full inpatient hospitalization on a forensic bed. This is the setting the court process assumes by default — but it shares its bed pool with civil commitment (see the Civil commitment column) and NGRI admissions.",
+      },
+      {
+        id: "jail_restoration",
+        label: "Jail-based competency restoration (JBCR)",
+        setting: "Inpatient, in place",
+        icon: Gavel,
+        note: "Delivered without a transfer",
+        gap: true,
+        who: "IST defendants in counties where a jail-based restoration program is available.",
+        what: "A clinical team delivers restoration services inside the county jail itself, rather than waiting for a state hospital bed to open. It exists specifically because the forensic waitlist is long — not as a first-choice setting. Jails are not well-equipped to handle offenders with serious mental illness, and keeping individuals in jails can make the jail setting far less safe for both inmates and correctional staff. Often, the mental health treatment available is minimal.",
+        gapNote:
+          "Not all counties have the resources to provide jail-based competency restoration. Counties establish and contract for these programs, and counties have limited resources. Some programs receive HHSC grants or contract funding. The county continues to pay ordinary jail custody and local medical costs while inmates are awaiting a bed. Texas county jails can provide psychiatric medications, like long-acting injectables (LAIs), that effectively treat individuals and make jails meaningfully safer environments — but LAIs are expensive, and not all counties can afford to provide them.",
+      },
+      {
+        id: "outpatient_restoration",
+        label: "Outpatient competency restoration (OCR)",
+        setting: "Outpatient",
+        icon: DoorOpen,
+        note: "Community-based, still limited in Texas",
+        who: "IST defendants assessed as safe to remain in the community while completing restoration.",
+        what: "Restoration services are delivered in the community instead of inside a hospital or jail. This model is newer and far less available statewide than inpatient or jail-based restoration. This option is not appropriate for an individual who is a risk of danger to themselves or others.",
+      },
+    ],
+  },
+  {
+    id: "commitment",
+    label: "Civil commitment",
+    tagline: "Purpose: address danger or grave disability, involuntarily",
+    color: C.purple,
+    description:
+      "A court must find, based on clinical evidence, that the person is a danger to themselves or others, or unable to care for themselves — a real evidentiary bar, decided at a civil hearing that exists independent of any criminal charge. Unlike restoration, the goal here is the person's ongoing safety and stability, not readiness for a trial.",
+    settings: [
+      {
+        id: "state_psych_commitment",
+        label: "State hospital",
+        setting: "Inpatient",
+        icon: Landmark,
+        note: "Civil commitment bed",
+        who: "People civilly committed after a hearing.",
+        what: "The same physical hospital as the forensic restoration bed above — but a legally separate track, filling from the same limited pool of beds.",
+      },
+      {
+        id: "private_psych_commitment",
+        label: "Private psychiatric hospital",
+        setting: "Inpatient, short-term",
+        icon: Building2,
+        note: "Emergency detention pending a hearing",
+        gap: true,
+        who: "People held briefly on an emergency basis while a civil commitment hearing is arranged.",
+        what: "Can hold someone short-term under emergency detention or an order of protected custody, if the facility's administrator agrees to accept them — a court generally cannot compel a private psychiatric hospital to accept a patient.",
+        gapNote:
+          "In Texas, Medicaid's base rate of reimbursement to private psychiatric hospitals has not been updated since a cut in 2011. Actual daily patient care costs these hospitals roughly twice what Medicaid reimburses, so they lose money on every Medicaid patient they serve — and treating too many puts them out of business. But those same patients often later become a danger to themselves or others, and the state ends up paying for their care anyway once they do, or once they commit a crime. Inadequate private hospital capacity threatens the state's behavioral health safety net.",
+      },
+      {
+        id: "aot",
+        label: "Assisted outpatient treatment (AOT)",
+        setting: "Outpatient",
+        icon: DoorOpen,
+        note: "Court-ordered, but served in the community",
+        gap: true,
+        who: "People who meet the civil commitment standard but can be safely treated without hospitalization.",
+        what: "Still an involuntary court order — medication, appointments — but the person continues living in the community rather than being hospitalized.",
+        gapNote:
+          "Texas law authorizes assisted outpatient treatment (AOT), but the state has not built a standardized AOT program to carry it out. There is no dedicated statewide funding stream, uniform referral process, required treatment capacity, or consistent mechanism for courts, hospitals, and local mental health authorities to coordinate and monitor cases. As a result, AOT exists more as a legal option than as a reliably available service, and access and implementation vary widely by county.",
+      },
+    ],
+  },
+  {
+    id: "treatment",
+    label: "Civil (voluntary) treatment",
+    tagline: "Purpose: ordinary health care, no court order required",
+    color: C.aqua,
+    description:
+      "No legal standard to meet at all — the person, a family member, or a provider simply seeks care, the same as for any other health condition. This is the largest category by volume and the one most people imagine when they picture 'getting help,' even though it's the least visible in the court-process tiers above.",
+    settings: [
+      {
+        id: "private_psych_voluntary",
+        label: "Private psychiatric hospital",
+        setting: "Inpatient",
+        icon: Building2,
+        note: "Voluntary admission",
+        gap: true,
+        who: "People who choose to admit themselves, or whose family arranges admission.",
+        what: "The most common inpatient path for people who both want care and can access it — no petition or court order involved.",
+        gapNote:
+          "In Texas, Medicaid's base rate of reimbursement to private psychiatric hospitals has not been updated since a cut in 2011. Actual daily patient care costs these hospitals roughly twice what Medicaid reimburses, so they lose money on every Medicaid patient they serve — and treating too many puts them out of business. But those same patients often later become a danger to themselves or others, and the state ends up paying for their care anyway once they do, or once they commit a crime. Inadequate private hospital capacity threatens the state's behavioral health safety net.",
+      },
+      {
+        id: "acute_care2",
+        label: "General hospital",
+        setting: "Inpatient, short-term",
+        icon: Building2,
+        note: "Medical stabilization",
+        who: "People in an immediate medical or psychiatric crisis.",
+        what: "Stabilizes the crisis, then discharges or transfers — not equipped for longer-term inpatient psychiatric care.",
+      },
+      {
+        id: "outpatient_clinic2",
+        label: "Outpatient clinic",
+        setting: "Outpatient",
+        icon: DoorOpen,
+        note: "Ongoing voluntary care",
+        who: "People who don't need — or no longer need — an inpatient level of care.",
+        what: "Community-based treatment, entirely voluntary, with no legal mechanism compelling attendance.",
+      },
+      {
+        id: "stepdown",
+        label: "Residential & step-down care",
+        setting: "Residential / outpatient",
+        icon: Home,
+        note: "IDD residential, RTFs, group homes — largely a gap in Texas",
+        gap: true,
+        who: "People who no longer need hospital-level care but aren't yet ready for fully independent living — the middle tier between inpatient and true outpatient.",
+        what: "In a well-resourced system, this tier absorbs people leaving a state hospital or jail so they don't cycle straight back into crisis: accredited IDD residential placements, residential treatment facilities, and group homes. Texas's capacity here is thin and unevenly distributed, so people often either stay in a higher (and more expensive) level of care longer than clinically necessary, or are discharged with nowhere step-down to go at all.",
+        gapNote:
+          "Financing is an obstacle. Texas's HCBS-Adult Mental Health program can pay for services such as assisted-living supports, nursing, rehabilitation, and psychiatric treatment, but Medicaid expressly doesn't pay for participants' room and board. Facilities with more than 16 beds primarily treating mental illness may also become \"institutions for mental diseases\"; for adults ages 21–64, Texas Medicaid generally covers such care only through a managed-care exception limited to 15 days per month. Operators therefore must patch together Medicaid service payments, residents' SSI income, housing subsidies, and discretionary state or local grants to cover a 24-hour facility — making residential capacity difficult to establish and sustain.",
+      },
+    ],
+  },
+];
+
+/* ---------------------------------------------------------------------- */
+/* UI PRIMITIVES                                                          */
+/* ---------------------------------------------------------------------- */
+function Pill({ children, color }) {
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        padding: "3px 10px",
+        borderRadius: 999,
+        fontSize: 12,
+        fontFamily: sans,
+        fontWeight: 700,
+        color: C.white,
+        background: color,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function DetailPanel({ node, onClose }) {
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const dotColor = node.gap ? C.orange : node.colorType === "closed" ? C.grey : C.blue;
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: "fixed",
+        inset: 0,
+        background: "rgba(32,34,46,0.55)",
+        zIndex: 50,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 20,
+      }}
+    >
+      <div
+        key={node.id || node.label}
+        className="mi-fade"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={node.label}
+        style={{
+          background: C.white,
+          border: `1px solid ${C.skyDark}`,
+          borderTop: `5px solid ${dotColor}`,
+          borderRadius: 10,
+          padding: 24,
+          boxShadow: "0 14px 44px rgba(32,34,46,0.28)",
+          fontFamily: sans,
+          maxWidth: 580,
+          width: "100%",
+          maxHeight: "84vh",
+          overflowY: "auto",
+        }}
+      >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+        <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 10.5, letterSpacing: 1.4, color: C.grey, textTransform: "uppercase" }}>
+          In detail <span style={{ color: C.blue }}>/</span>
+        </span>
+        <button
+          onClick={onClose}
+          style={{ background: "none", border: "none", cursor: "pointer", color: C.grey, padding: 4 }}
+          aria-label="Close detail panel"
+        >
+          <X size={18} />
+        </button>
+      </div>
+      <h3 style={{ fontFamily: serif, fontSize: 23, color: C.slate, margin: 0, lineHeight: 1.2 }}>{node.label}</h3>
+      {node.subtitle && (
+        <div style={{ fontSize: 14, color: C.grey, marginTop: 5, fontStyle: "italic" }}>{node.subtitle}</div>
+      )}
+      {node.terminal && (
+        <div style={{ marginTop: 10 }}>
+          <Pill color={C.slate}>{node.terminal}</Pill>
+        </div>
+      )}
+
+      {node.who && node.who !== "—" && (
+        <div style={{ marginTop: 18 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: C.blue, textTransform: "uppercase" }}>
+            Who ends up here
+          </div>
+          <p style={{ fontSize: 15, lineHeight: 1.55, color: C.slate, marginTop: 6 }}>{node.who}</p>
+        </div>
+      )}
+
+      {node.what && (
+        <div style={{ marginTop: 16 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: C.blue, textTransform: "uppercase" }}>
+            What happens
+          </div>
+          <p style={{ fontSize: 15, lineHeight: 1.55, color: C.slate, marginTop: 6 }}>{node.what}</p>
+        </div>
+      )}
+
+      {node.why && (
+        <div style={{ marginTop: 16 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: C.aqua, textTransform: "uppercase" }}>
+            Why this path, typically
+          </div>
+          <p style={{ fontSize: 15, lineHeight: 1.55, color: C.slate, marginTop: 6 }}>{node.why}</p>
+        </div>
+      )}
+
+      {node.loopNote && (
+        <div
+          style={{
+            marginTop: 16,
+            background: C.skyLight,
+            border: `1px dashed ${C.blue}`,
+            borderRadius: 8,
+            padding: 12,
+            display: "flex",
+            gap: 8,
+          }}
+        >
+          <Repeat size={16} color={C.blue} style={{ flexShrink: 0, marginTop: 1 }} />
+          <p style={{ fontSize: 13.5, lineHeight: 1.5, color: C.slate, margin: 0 }}>{node.loopNote}</p>
+        </div>
+      )}
+
+      {node.involved && node.involved.length > 0 && (
+        <div style={{ marginTop: 16 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: C.orange, textTransform: "uppercase" }}>
+            Also involved
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+            {node.involved.map((role) => (
+              <span
+                key={role}
+                style={{
+                  fontSize: 12.5,
+                  color: C.slate,
+                  background: C.skyLight,
+                  border: `1px solid ${C.skyDark}`,
+                  borderRadius: 999,
+                  padding: "4px 10px",
+                }}
+              >
+                {role}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {node.gapNote && (
+        <div
+          style={{
+            marginTop: 16,
+            background: C.skyLight,
+            border: `1.5px dashed ${C.orange}`,
+            borderRadius: 8,
+            padding: 12,
+          }}
+        >
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: C.orange, textTransform: "uppercase", marginBottom: 6 }}>
+            Why this is a capacity gap
+          </div>
+          <p style={{ fontSize: 13.5, lineHeight: 1.55, color: C.slate, margin: 0 }}>{node.gapNote}</p>
+        </div>
+      )}
+      </div>
+    </div>
+  );
+}
+
+/* Node box used inside the org-chart tree */
+function OrgNodeBox({ node, isSelected, isOpen, hasChildren, onSelect, onToggle, onJump }) {
+  const isClosed = node.colorType === "closed";
+  const accent = isClosed ? C.grey : C.blue;
+  return (
+    <div
+      className="mi-node"
+      onClick={() => onSelect(node)}
+      {...pressable(() => onSelect(node))}
+      style={{
+        cursor: "pointer",
+        display: "inline-block",
+        minWidth: 140,
+        maxWidth: 200,
+        background: isClosed ? C.white : C.sky,
+        border: isSelected ? `2px solid ${C.blue}` : `1px solid ${isClosed ? C.grey : C.skyDark}`,
+        borderTop: `4px solid ${accent}`,
+        borderRadius: 6,
+        padding: "10px 12px",
+        textAlign: "left",
+        boxShadow: isSelected ? "0 2px 10px rgba(44,72,220,0.18)" : "none",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 6 }}>
+        <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 13.5, color: C.slate, lineHeight: 1.3, display: "flex", alignItems: "center", gap: 5 }}>
+          {node.label}
+          {node.loopNote && <Repeat size={12} color={C.blue} />}
+        </span>
+        {hasChildren && (
+          <span
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggle();
+            }}
+            style={{ color: C.grey, flexShrink: 0, marginTop: 1 }}
+          >
+            {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+          </span>
+        )}
+      </div>
+      {node.subtitle && (
+        <div style={{ fontFamily: sans, fontSize: 11.5, color: C.grey, fontStyle: "italic", marginTop: 3 }}>
+          {node.subtitle}
+        </div>
+      )}
+      {node.terminal && (
+        <div style={{ marginTop: 6 }}>
+          <Pill color={C.grey}>{node.terminal}</Pill>
+        </div>
+      )}
+      {node.link && (
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            onJump(node.link);
+          }}
+          style={{ marginTop: 6, color: C.blue, display: "flex", alignItems: "center", gap: 3, fontSize: 11.5, fontWeight: 700 }}
+        >
+          {node.linkLabel || "jump"} <ArrowRight size={11} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* Recursive org-chart tree renderer for tier 3 */
+function OrgTree({ node, depth, onSelect, selectedId, onJump }) {
+  const [open, setOpen] = useState(true);
+  const hasChildren = node.children && node.children.length > 0;
+
+  return (
+    <li>
+      <OrgNodeBox
+        node={node}
+        isSelected={selectedId === node.id}
+        isOpen={open}
+        hasChildren={hasChildren}
+        onSelect={onSelect}
+        onToggle={() => setOpen((o) => !o)}
+        onJump={onJump}
+      />
+      {hasChildren && open && (
+        <ul>
+          {node.children.map((child) => (
+            <OrgTree key={child.id} node={child} depth={depth + 1} onSelect={onSelect} selectedId={selectedId} onJump={onJump} />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+function OrgTreeRoot({ node, onSelect, selectedId, onJump }) {
+  return (
+    <div className="org-tree" style={{ "--tree-line": C.grey }}>
+      <ul>
+        <OrgTree node={node} depth={0} onSelect={onSelect} selectedId={selectedId} onJump={onJump} />
+      </ul>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------------- */
+/* MAIN APP                                                               */
+/* Recursively find a node by id anywhere in a tree */
+function findNodeById(node, id) {
+  if (!node) return null;
+  if (node.id === id) return node;
+  for (const child of node.children || []) {
+    const found = findNodeById(child, id);
+    if (found) return found;
+  }
+  return null;
+}
+
+/* ---------------------------------------------------------------------- */
+function App() {
+  const [tier, setTier] = useState(0);
+  const [selectedNode, setSelectedNode] = useState(null);
+  const criminalRef = React.useRef(null);
+  const civilRef = React.useRef(null);
+  const hospitalRef = React.useRef(null);
+
+  const tiers = [
+    { num: "1.0", label: "Who's affected" },
+    { num: "2.0", label: "Pathways to care" },
+    { num: "3.0", label: "The court process" },
+    { num: "4.0", label: "Inpatient or outpatient?" },
+  ];
+
+  const sectionRefs = { hospital: hospitalRef, civil: civilRef, criminal: criminalRef };
+
+  function handleJump(target) {
+    if (target === "tier4") {
+      setSelectedNode(null);
+      setTier(3);
+      return;
+    }
+    setTier(2);
+    if (sectionRefs[target]) {
+      setTimeout(() => {
+        sectionRefs[target].current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+      return;
+    }
+    // Not a section — treat as a node id and open its detail panel directly.
+    const node =
+      findNodeById(criminalTree, target) || findNodeById(civilTree, target) || findNodeById(hospitalOutcomes, target);
+    if (node) {
+      setSelectedNode(node);
+      setTimeout(() => {
+        criminalRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    }
+  }
+
+  return (
+    <div style={{ fontFamily: sans, background: C.skyLight, minHeight: "100%", paddingBottom: 0 }}>
+      <style>{treeCss + uiCss}</style>
+      {/* HEADER */}
+      <div style={{ position: "relative", background: C.blue, padding: "30px 32px 26px 32px", overflow: "hidden" }}>
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            right: 0,
+            bottom: 0,
+            width: "42%",
+            background: C.darkBlue,
+            clipPath: "polygon(20% 0, 100% 0, 100% 100%, 0 100%)",
+          }}
+        />
+        <div style={{ position: "relative" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+            <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true">
+              <rect x="0" y="0" width="5" height="24" fill="white" />
+              <rect x="9" y="0" width="5" height="24" fill="white" />
+              <rect x="18" y="0" width="5" height="24" fill="white" />
+              <polygon points="32,0 27,24 29,24 34,0" fill="white" />
+            </svg>
+            <span style={{ color: "white", fontFamily: sans, fontWeight: 700, fontSize: 12.5, letterSpacing: 1.5 }}>
+              TEXAS POLICY PATHWAYS
+            </span>
+          </div>
+          <h1 style={{ fontFamily: serif, color: "white", fontSize: 36, margin: 0, lineHeight: 1.15, maxWidth: 620 }}>
+            From homelessness to the courthouse
+          </h1>
+          <p style={{ color: C.sky, fontSize: 15, maxWidth: 600, marginTop: 10, marginBottom: 0, lineHeight: 1.55 }}>
+            An interactive walk-through of how people move — or don't — between homelessness, psychiatric
+            crisis, arrest, and Texas's civil and criminal commitment systems.
+          </p>
+        </div>
+      </div>
+
+      {/* TIER NAV */}
+      <div
+        style={{
+          display: "flex",
+          gap: 10,
+          padding: "16px 36px",
+          background: C.white,
+          borderBottom: `1px solid ${C.skyDark}`,
+          position: "sticky",
+          top: 0,
+          zIndex: 10,
+          overflowX: "auto",
+        }}
+      >
+        {tiers.map((t, i) => {
+          const active = tier === i;
+          return (
+            <button
+              key={t.label}
+              className={`mi-tab${active ? " mi-tab-active" : ""}`}
+              onClick={() => {
+                setTier(i);
+                setSelectedNode(null);
+              }}
+            >
+              <span className="mi-tab-inner">
+                <span style={{ color: active ? "white" : C.slate }}>{t.num}</span>
+                <span style={{ color: active ? "white" : C.blue }}>/</span>
+                <span style={{ color: active ? "white" : C.slate }}>{t.label}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mi-main-grid">
+        <div>
+          {/* ------------------------------------------------------ TIER 0 */}
+          {tier === 0 && (
+            <div>
+              <Eyebrow num="1.0">Who's affected</Eyebrow>
+              <h2 style={{ fontFamily: serif, color: C.slate, fontSize: 27, marginTop: 0 }}>
+                Out of many, one...
+              </h2>
+              <p style={{ color: C.slate, fontSize: 15, lineHeight: 1.6, maxWidth: 680 }}>
+                People encountered through homelessness or public disorder aren't one population — they're
+                several <em>overlapping</em> groups, each with mixed Medicaid enrollment. Legislators often
+                picture only the first group — the seriously mentally ill — but in practice, the other three
+                make up much of the caseload. The seriously mentally ill can put disproportionate strain on
+                other public systems, like social services and criminal justice, when the public mental health
+                system inadequately focuses resources on serving them.
+              </p>
+              <ClickHint />
+              <div className="mi-grid-2" style={{ gap: 14, marginTop: 6 }}>
+                {populationGroups.map((g) => (
+                  <div
+                    key={g.id}
+                    className="mi-card"
+                    onClick={() => setSelectedNode({ label: g.label, subtitle: g.note, what: g.description })}
+                    {...pressable(() => setSelectedNode({ label: g.label, subtitle: g.note, what: g.description }))}
+                    style={{
+                      cursor: "pointer",
+                      background: C.white,
+                      border: `1px solid ${C.skyDark}`,
+                      borderRadius: 10,
+                      padding: 18,
+                      borderTop: `5px solid ${g.color}`,
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                      <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 15.5, color: C.slate }}>{g.label}</div>
+                      <ArrowUpRight size={16} className="mi-card-arrow" />
+                    </div>
+                    <div style={{ fontFamily: sans, fontSize: 12.5, color: C.grey, fontStyle: "italic", marginTop: 3 }}>
+                      {g.note}
+                    </div>
+                    <div style={{ fontSize: 13.5, color: C.slate, marginTop: 10, lineHeight: 1.5 }}>
+                      {g.description.slice(0, 90)}…
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: 13, color: C.grey, marginTop: 16, fontStyle: "italic" }}>
+                These categories are non-exclusive — someone can belong to more than one group at once. These
+                categories are not comprehensive but are most relevant to the charge of prioritizing the most
+                acute populations for treatment and reducing public safety threats.
+              </p>
+              <button className="mi-btn mi-btn-blue" style={{ marginTop: 16 }} onClick={() => setTier(1)}>
+                See where these people show up <ArrowRight size={16} />
+              </button>
+            </div>
+          )}
+
+          {/* ------------------------------------------------------ TIER 1 */}
+          {tier === 1 && (
+            <div>
+              <Eyebrow num="2.0">Pathways to care</Eyebrow>
+              <h2 style={{ fontFamily: serif, color: C.slate, fontSize: 27, marginTop: 0 }}>
+                Before anyone reaches court
+              </h2>
+              <p style={{ color: C.slate, fontSize: 15, lineHeight: 1.6, maxWidth: 680 }}>
+                State hospital capacity is limited and draws from many points of first contact. Most of these
+                are civil in nature; only one — an arrest that lands someone in jail — opens the door to the
+                criminal court process.
+              </p>
+              <ClickHint />
+
+              <div className="mi-grid-3" style={{ gap: 12, marginTop: 6 }}>
+                {entryPoints.map((e) => {
+                  const Icon = e.icon;
+                  const open = () => setSelectedNode({ label: e.label, who: e.who, what: e.what, involved: e.involved });
+                  return (
+                    <div
+                      key={e.id}
+                      className={`mi-card${e.leadsToCourt ? " mi-card-gap" : ""}`}
+                      onClick={open}
+                      {...pressable(open)}
+                      style={{
+                        cursor: "pointer",
+                        background: C.white,
+                        border: e.leadsToCourt ? `1.5px solid ${C.orange}` : `1.5px solid ${C.grey}`,
+                        borderRadius: 10,
+                        padding: 16,
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 8,
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                        <Icon size={20} color={e.leadsToCourt ? C.orange : C.blue} />
+                        <ArrowUpRight size={15} className="mi-card-arrow" />
+                      </div>
+                      <div style={{ fontWeight: 700, fontSize: 14, color: C.slate }}>{e.label}</div>
+                      {e.leadsToCourt && (
+                        <div style={{ fontSize: 11.5, color: C.orange, fontWeight: 700 }}>→ leads to court process</div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "center", margin: "18px 0" }}>
+                <ArrowDown size={22} color={C.grey} />
+              </div>
+
+              <div
+                className="mi-card"
+                onClick={() =>
+                  setSelectedNode({
+                    label: "State hospital",
+                    subtitle: "Limited capacity",
+                    what: "Six very different front doors feed the same limited pool of beds. Understanding that shared capacity is key to understanding why waitlists form. Texas has made historic investments in rebuilding its state hospital bed capacity. Nonetheless, no state will ever have enough capacity to fully meet demand — even the most well-funded systems. That's why state hospital beds must be reserved for the highest-risk and highest-need patients. A strong state hospital system is the necessary backbone to any effective community-based public mental health system.",
+                  })
+                }
+                {...pressable(() =>
+                  setSelectedNode({
+                    label: "State hospital",
+                    subtitle: "Limited capacity",
+                    what: "Six very different front doors feed the same limited pool of beds. Understanding that shared capacity is key to understanding why waitlists form. Texas has made historic investments in rebuilding its state hospital bed capacity. Nonetheless, no state will ever have enough capacity to fully meet demand — even the most well-funded systems. That's why state hospital beds must be reserved for the highest-risk and highest-need patients. A strong state hospital system is the necessary backbone to any effective community-based public mental health system.",
+                  })
+                )}
+                style={{
+                  cursor: "pointer",
+                  background: C.blue,
+                  border: `1px solid ${C.blue}`,
+                  color: "white",
+                  clipPath: "polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%)",
+                  padding: "20px 40px",
+                  textAlign: "center",
+                  maxWidth: 340,
+                  margin: "0 auto",
+                  position: "relative",
+                }}
+              >
+                <ArrowUpRight size={16} color="white" style={{ position: "absolute", top: 10, right: 24, opacity: 0.85 }} />
+                <Landmark size={22} style={{ marginBottom: 6 }} />
+                <div style={{ fontWeight: 700, fontSize: 16 }}>State hospital</div>
+                <div style={{ fontSize: 12.5, opacity: 0.85 }}>Limited capacity</div>
+              </div>
+
+              <p style={{ fontSize: 13, color: C.grey, marginTop: 14, fontStyle: "italic", textAlign: "center" }}>
+                These pathways are not comprehensive but most common.
+              </p>
+
+              <div style={{ marginTop: 26 }}>
+                <Eyebrow num="2.1">Also available — non-forensic only</Eyebrow>
+              </div>
+              <div className="mi-grid-3" style={{ gap: 12 }}>
+                {alsoAvailable.map((a) => (
+                  <div
+                    key={a.id}
+                    className="mi-card"
+                    onClick={() => setSelectedNode({ label: a.label, what: a.description })}
+                    {...pressable(() => setSelectedNode({ label: a.label, what: a.description }))}
+                    style={{
+                      cursor: "pointer",
+                      background: "white",
+                      border: `1px dashed ${C.grey}`,
+                      borderRadius: 10,
+                      padding: 14,
+                      fontSize: 13.5,
+                      color: C.slate,
+                      fontWeight: 700,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      gap: 8,
+                    }}
+                  >
+                    {a.label}
+                    <ArrowUpRight size={15} className="mi-card-arrow" />
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: 13.5, color: C.grey, marginTop: 12, marginBottom: 0 }}>
+                These destinations serve people who don't need, can't access, or aren't eligible for a state
+                hospital bed. These options are not comprehensive but primarily what's available.
+              </p>
+
+              <button className="mi-btn mi-btn-orange" style={{ marginTop: 24 }} onClick={() => setTier(2)}>
+                Follow the jail pathway into court <ArrowRight size={16} />
+              </button>
+            </div>
+          )}
+
+          {/* ------------------------------------------------------ TIER 2 */}
+          {tier === 2 && (
+            <div>
+              <Eyebrow num="3.0">The court process</Eyebrow>
+              <h2 style={{ fontFamily: serif, color: C.slate, fontSize: 27, marginTop: 0 }}>What happens at court</h2>
+              <p style={{ color: C.slate, fontSize: 15, lineHeight: 1.6, maxWidth: 680 }}>
+                Two parallel, legally distinct processes. The criminal track begins with an arrest and a
+                charge; its purpose is to resolve a criminal case, and it takes place while the defendant is
+                held in jail custody. The civil track requires no charge at all — it exists to address danger
+                or grave disability through commitment, and it can be initiated by a physician or family member
+                entirely outside the criminal system. The two tracks run in different courts, under different
+                legal standards, for different purposes — but they converge on the same limited pool of state
+                hospital beds. Click any node to expand its branches or see detail; click <b>jump</b> on a node
+                to follow it to where it continues.
+              </p>
+              <ClickHint />
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", margin: "0 0 20px 0" }}>
+                <span style={{ width: 22, height: 12, background: C.blue, transform: "skewX(-10deg)", display: "inline-block" }} />
+                <span style={{ fontSize: 12.5, color: C.slate }}>Actively moving toward a state hospital bed</span>
+                <span style={{ width: 22, height: 12, background: C.grey, transform: "skewX(-10deg)", display: "inline-block", marginLeft: 14 }} />
+                <span style={{ fontSize: 12.5, color: C.slate }}>Case closed or holding in place</span>
+              </div>
+
+              <div ref={criminalRef} style={{ background: "white", border: `1px solid ${C.skyDark}`, borderRadius: 10, padding: "16px 14px", marginBottom: 20, overflowX: "auto" }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 4, paddingLeft: 4 }}>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 12, color: C.slate }}>3.1</span>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 12, color: C.blue }}>/</span>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 10.5, letterSpacing: 1.3, color: C.grey, textTransform: "uppercase" }}>
+                    Criminal track
+                  </span>
+                </div>
+                <OrgTreeRoot node={criminalTree} onSelect={setSelectedNode} selectedId={selectedNode?.id} onJump={handleJump} />
+              </div>
+
+              <div ref={civilRef} style={{ background: "white", border: `1px solid ${C.skyDark}`, borderRadius: 10, padding: "16px 14px", marginBottom: 20, overflowX: "auto" }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 4, paddingLeft: 4 }}>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 12, color: C.slate }}>3.2</span>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 12, color: C.blue }}>/</span>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 10.5, letterSpacing: 1.3, color: C.grey, textTransform: "uppercase" }}>
+                    Civil track
+                  </span>
+                </div>
+                <OrgTreeRoot node={civilTree} onSelect={setSelectedNode} selectedId={selectedNode?.id} onJump={handleJump} />
+              </div>
+
+              <div
+                ref={hospitalRef}
+                style={{ background: C.sky, border: `1px solid ${C.blue}`, borderRadius: 10, padding: "16px 14px" }}
+              >
+                <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 4, paddingLeft: 4 }}>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 12, color: C.slate }}>3.3</span>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 12, color: C.blue }}>/</span>
+                  <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 10.5, letterSpacing: 1.3, color: C.darkBlue, textTransform: "uppercase" }}>
+                    Convergence — state hospital & outcomes
+                  </span>
+                </div>
+                <p style={{ fontSize: 13, color: C.slate, marginBottom: 10, marginTop: 6 }}>
+                  This is where the criminal and civil paths above converge — forensic and civil admissions
+                  share the same limited bed pool.
+                </p>
+                <div style={{ overflowX: "auto" }}>
+                  <OrgTreeRoot node={hospitalOutcomes} onSelect={setSelectedNode} selectedId={selectedNode?.id} onJump={handleJump} />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ------------------------------------------------------ TIER 3 */}
+          {tier === 3 && (
+            <div>
+              <Eyebrow num="4.0">Inpatient or outpatient?</Eyebrow>
+              <h2 style={{ fontFamily: serif, color: C.slate, fontSize: 27, marginTop: 0 }}>
+                Where restoration and treatment actually happen
+              </h2>
+              <p style={{ color: C.slate, fontSize: 15, lineHeight: 1.6, maxWidth: 700 }}>
+                The court process on the prior tab treats competency restoration and civil commitment as if
+                they always happen on an inpatient basis, inside a state hospital. In practice, Texas delivers
+                both civil and criminal mental health services across a range of settings — and, more
+                importantly, for three distinct <em>purposes</em> that get conflated in everyday conversation.
+                The columns below are organized by purpose first, setting second.
+              </p>
+              <p style={{ color: C.slate, fontSize: 15, lineHeight: 1.6, maxWidth: 700 }}>
+                Note: competency restoration is not mental health treatment. Restoration exists for one narrow
+                purpose — getting a defendant to a point where a trial can proceed — and it can succeed without
+                the person's underlying illness improving at all. Civil commitment and voluntary treatment, by
+                contrast, exist to address the person's health and safety directly.
+              </p>
+              <ClickHint />
+
+              <div className="mi-grid-3" style={{ gap: 16, marginTop: 6 }}>
+                {purposeCategories.map((cat) => (
+                  <div key={cat.id} style={{ border: `1px solid ${C.skyDark}`, borderTop: `5px solid ${cat.color}`, borderRadius: 10, background: "white", padding: 14 }}>
+                    <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 14.5, color: C.slate }}>{cat.label}</div>
+                    <div style={{ fontFamily: sans, fontSize: 11.5, color: cat.color, fontWeight: 700, marginTop: 2, marginBottom: 10 }}>
+                      {cat.tagline}
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                      {cat.settings.map((s) => {
+                        const Icon = s.icon;
+                        const open = () =>
+                          setSelectedNode({
+                            label: s.label,
+                            subtitle: `${s.setting} · ${cat.label}`,
+                            who: s.who,
+                            what: s.what,
+                            gap: s.gap,
+                            gapNote: s.gapNote,
+                          });
+                        return (
+                          <div
+                            key={s.id}
+                            className={`mi-card${s.gap ? " mi-card-gap" : ""}`}
+                            onClick={open}
+                            {...pressable(open)}
+                            style={{
+                              cursor: "pointer",
+                              background: C.skyLight,
+                              border: s.gap ? `1.5px dashed ${C.orange}` : `1px solid ${C.skyDark}`,
+                              borderRadius: 8,
+                              padding: 10,
+                              display: "flex",
+                              gap: 8,
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <Icon size={16} color={s.gap ? C.orange : cat.color} style={{ flexShrink: 0, marginTop: 2 }} />
+                            <div>
+                              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+                                <span style={{ fontWeight: 700, fontSize: 12.5, color: C.slate }}>{s.label}</span>
+                                {s.gap && <Pill color={C.orange}>capacity gap</Pill>}
+                              </div>
+                              <div style={{ fontSize: 11, color: cat.color, fontWeight: 700, marginTop: 2 }}>{s.setting}</div>
+                              <div style={{ fontSize: 11, color: C.grey, fontStyle: "italic", marginTop: 1 }}>{s.note}</div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <p
+                      onClick={() => setSelectedNode({ label: cat.label, subtitle: cat.tagline, what: cat.description })}
+                      style={{ cursor: "pointer", fontSize: 11.5, color: cat.color, fontWeight: 700, marginTop: 10, marginBottom: 0 }}
+                    >
+                      Why this category exists →
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <p style={{ fontSize: 13, color: C.grey, marginTop: 20, fontStyle: "italic", maxWidth: 700 }}>
+                Notice that "State hospital" and "Private psychiatric hospital" each show up in more than one
+                column — the building doesn't determine the purpose, the legal track does. The dashed orange
+                card is styled that way on purpose: accredited step-down and residential capacity is one of the
+                thinnest links in the Texas system, and it's where a lot of the "waitlist" and "revolving door"
+                problems in earlier tiers ultimately trace back to.
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* DETAIL MODAL */}
+        {selectedNode && <DetailPanel node={selectedNode} onClose={() => setSelectedNode(null)} />}
+      </div>
+
+      {/* FOOTER */}
+      <div
+        style={{
+          marginTop: 36,
+          background: C.slate,
+          padding: "16px 32px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 8,
+        }}
+      >
+        <span style={{ color: "white", fontSize: 12.5, fontFamily: sans, fontWeight: 700 }}>
+          Texas Policy Pathways <span style={{ color: C.orange }}>/</span>
+        </span>
+        <span style={{ color: C.grey, fontSize: 11.5, fontFamily: sans, textAlign: "right", maxWidth: 820, lineHeight: 1.5 }}>
+          This interactive webpage is an illustrative informational tool, not a definitive reference, and is
+          subject to corrections. Prepared by Carolyn D. Gorman in July 2026
+          using Claude Fable 5.
+        </span>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+</body></html>

@@ -150,6 +150,7 @@ const WORKS = [
   { kind: "media", date: "2024-09-11", tag: "Podcast", title: "Are You Kidding Me? School-Based Mental Health Initiatives", note: "With Naomi Schaefer Riley and Ian Rowe, American Enterprise Institute.", url: "https://www.aei.org/podcast/carolyn-d-gorman-on-school-based-mental-health-initiatives/" },
 
   /* ---------- Content (tools, data assets and databases I've built) ---------- */
+  { kind: "content", date: "2026-07", tag: "Interactive tool", title: "From Homelessness to the Courthouse: Texas Policy Pathways", note: "Walks through how people move between homelessness, psychiatric crisis, arrest, and Texas’s civil and criminal commitment systems.", url: "https://carolyndgorman.com/tools/texas-pathways/" },
   { kind: "content", date: "2026", tag: "Interactive tool", title: "Are You a Girlboss or Tradwife?", note: "Defines the two archetypes, places public figures on a matrix, and scores your own profile across seven categories.", url: "https://carodelgorm.github.io/" },
 
   /* ---------- In the News (others quoting, citing, or mentioning my work) ----------
