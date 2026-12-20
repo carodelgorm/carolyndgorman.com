@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archive · Carolyn D. Gorman</title>
+<meta name="claude:search" content="Full archive of essays, articles, research reports and media appearances, grouped by year with tabs, outlet filters and search. Clean list layout. Also called a publications list or bibliography.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="./">Carolyn D. Gorman</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#writing" data-tab="writing">Writing</a>
+      <a href="#research" data-tab="research">Research</a>
+      <a href="#media" data-tab="media">Media</a>
+      <a href="content.html">Content</a>
+      <a href="news.html">In the News</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <h1>Archive</h1>
+    <p>Everything I’ve written, published, and said on the record, newest first.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Type of work" id="tabs"></div>
+
+  <div class="toolbar">
+    <div class="filters" id="subfilters" role="group" aria-label="Filter"></div>
+    <input class="search" id="q" type="search" placeholder="Search titles and co-authors" aria-label="Search the archive">
+  </div>
+
+  <div id="results"></div>
+
+  <footer>
+    <span>© 2026 Carolyn D. Gorman</span>
+    <span>Views are my own.</span>
+  </footer>
+</div>
+
+<script src="works.js"></script>
+<script>
+const TABS = [
+  { id: "all", label: "All", kinds: ["writing", "research", "media"] },
+  { id: "writing", label: "Essays & Articles", kinds: ["writing"] },
+  { id: "research", label: "Research", kinds: ["research"] },
+  { id: "media", label: "Media, Podcasts & Talks", kinds: ["media"] },
+];
+const KIND_LABEL = { writing: "Essays & Articles", research: "Research", media: "Media" };
+
+const state = { tab: "all", sub: "All", q: "" };
+
+function itemsForTab(tabId) {
+  const tab = TABS.find(t => t.id === tabId);
+  return newestFirst(WORKS.filter(w => tab.kinds.includes(w.kind)));
+}
+
+function renderTabs() {
+  const bar = document.getElementById("tabs");
+  bar.replaceChildren(...TABS.map(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.role = "tab"; b.id = `tab-${t.id}`;
+    b.setAttribute("aria-selected", String(t.id === state.tab));
+    b.textContent = t.label;
+    const n = document.createElement("span"); n.className = "n"; n.textContent = itemsForTab(t.id).length;
+    b.append(n);
+    b.addEventListener("click", () => selectTab(t.id));
+    return b;
+  }));
+  document.querySelectorAll(".nav a[data-tab]").forEach(a => {
+    if (a.dataset.tab === state.tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+
+/* On "All", sub-filters are the three kinds; on a single kind, they are its outlets or formats. */
+function subValue(item) { return state.tab === "all" ? KIND_LABEL[item.kind] : item.tag; }
+
+function renderSubfilters() {
+  const bar = document.getElementById("subfilters");
+  const items = itemsForTab(state.tab);
+  const counts = new Map();
+  items.forEach(i => counts.set(subValue(i), (counts.get(subValue(i)) || 0) + 1));
+  const values = state.tab === "all"
+    ? ["All", ...Object.values(KIND_LABEL)]
+    : ["All", ...[...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b))];
+  bar.hidden = state.tab === "all";
+  bar.replaceChildren(...values.map(v => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = v;
+    b.setAttribute("aria-pressed", String(v === state.sub));
+    b.addEventListener("click", () => { state.sub = v; renderSubfilters(); renderResults(); });
+    return b;
+  }));
+}
+
+function renderResults() {
+  const q = state.q.trim().toLowerCase();
+  const items = itemsForTab(state.tab)
+    .filter(i => state.sub === "All" || subValue(i) === state.sub)
+    .filter(i => !q || [i.title, i.with, i.tag, i.note].filter(Boolean).join(" ").toLowerCase().includes(q));
+  const out = document.getElementById("results");
+  if (!items.length) {
+    const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing matches that search.";
+    out.replaceChildren(p); return;
+  }
+  const byYear = new Map();
+  items.forEach(i => { const y = i.date.slice(0, 4); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(i); });
+  out.replaceChildren(...[...byYear].flatMap(([year, list]) => {
+    const h = document.createElement("h2"); h.className = "year"; h.textContent = year;
+    const ol = document.createElement("ol"); ol.className = "index"; ol.append(...list.map(renderRow));
+    return [h, ol];
+  }));
+}
+
+function selectTab(id) {
+  const outlet = WORKS.find(w => w.kind === "writing" && outletSlug(w.tag) === id);
+  state.tab = outlet ? "writing" : TABS.some(t => t.id === id) ? id : "all";
+  state.sub = outlet ? outlet.tag : "All";
+  if (!outlet) history.replaceState(null, "", state.tab === "all" ? location.pathname : `#${state.tab}`);
+  renderTabs(); renderSubfilters(); renderResults();
+}
+
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderResults(); });
+window.addEventListener("hashchange", () => selectTab(location.hash.slice(1)));
+selectTab(location.hash.slice(1));
+</script>
+</body>
+</html>

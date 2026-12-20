@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>In the News · Carolyn D. Gorman</title>
+<meta name="claude:search" content="List of articles, posts and research by others that quote, cite or mention her work, grouped by year with search. Also called a press page or media mentions list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="./">Carolyn D. Gorman</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="archive.html#writing">Writing</a>
+      <a href="archive.html#research">Research</a>
+      <a href="archive.html#media">Media</a>
+      <a href="content.html">Content</a>
+      <a href="news.html" aria-current="page">In the News</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <h1>In the News</h1>
+    <p>Articles, posts, and research by others that quote, cite, or respond to my work.</p>
+  </section>
+
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="Search titles and publications" aria-label="Search mentions">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="results"></div>
+
+  <footer>
+    <span>© 2026 Carolyn D. Gorman</span>
+    <span>Views are my own.</span>
+  </footer>
+</div>
+
+<script src="works.js"></script>
+<script>
+const mentions = worksOf("mention");
+
+function render(q) {
+  const needle = q.trim().toLowerCase();
+  const items = mentions.filter(i => !needle || [i.title, i.tag, i.note].join(" ").toLowerCase().includes(needle));
+  document.getElementById("count").textContent = `${items.length} of ${mentions.length}`;
+  const out = document.getElementById("results");
+  if (!items.length) {
+    const p = document.createElement("p"); p.className = "empty"; p.textContent = "Nothing matches that search.";
+    out.replaceChildren(p); return;
+  }
+  const byYear = new Map();
+  items.forEach(i => { const y = i.date.slice(0, 4); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(i); });
+  out.replaceChildren(...[...byYear].flatMap(([year, list]) => {
+    const h = document.createElement("h2"); h.className = "year"; h.textContent = year;
+    const ol = document.createElement("ol"); ol.className = "index"; ol.append(...list.map(renderRow));
+    return [h, ol];
+  }));
+}
+
+document.getElementById("q").addEventListener("input", e => render(e.target.value));
+render("");
+</script>
+</body>
+</html>
