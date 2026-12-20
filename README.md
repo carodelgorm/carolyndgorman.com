@@ -6,3 +6,5 @@ Personal website of Carolyn D. Gorman, served by GitHub Pages.
 - `index.html` is the homepage; `archive.html`, `content.html` and `news.html` are the other pages.
 - `site.css` is the shared design.
 - The contact form sends to Formspree.
+
+Catch-up sweep: not started; next 2026
