@@ -16,6 +16,7 @@ const WORKS = [
   { kind: "writing", date: "2026-12-03", tag: "City Journal Substack", title: "The Imaginary Mental-Health Workforce Shortage", with: "Valerie Franchitti", url: "https://cityjournal.substack.com/p/the-imaginary-mental-health-workforce" },
   { kind: "writing", date: "2026-11-30", tag: "City Journal", title: "The Suicide Prevention Hotline Has Been a Failure", url: "https://www.city-journal.org/article/988-suicide-prevention-hotline" },
   { kind: "writing", date: "2026-11-24", tag: "City Journal", title: "Could AI Anxiety Be Contagious?", with: "Sean Speer", url: "https://www.city-journal.org/article/ai-opposition-panic-policy-outcomes" },
+  { kind: "writing", date: "2026-11-24", tag: "Washington Post", title: "Could AI Anxiety Be Contagious?", with: "Sean Speer", url: "https://www.washingtonpost.com/ripple/2026/11/24/could-ai-anxiety-be-contagious/" },
   { kind: "writing", date: "2026-08-01", tag: "City Journal", title: "Students Need Consequences, Not “Restorative Justice”", with: "Jennifer Weber", url: "https://www.city-journal.org/article/school-discipline-student-behavior-prison" },
   { kind: "writing", date: "2026-08-18", tag: "City Journal Substack", title: "Nobody Thinks They’re the Bully", url: "https://cityjournal.substack.com/p/nobody-thinks-theyre-the-bully" },
   { kind: "writing", date: "2026-09-29", tag: "City Journal", title: "New York’s Hospital System Is Dysfunctional for the Seriously Mentally Ill", with: "David Goldhill", url: "https://www.city-journal.org/article/new-york-psychiatric-hospitals-mentally-ill" },
