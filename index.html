@@ -45,9 +45,8 @@
   </section>
 
   <div class="cited">
-    <p class="label">Quoted or cited by</p>
-    <p><span>The New York Times</span>&nbsp;· <span>ABC News</span>&nbsp;· <span>Congressional Research Service</span>&nbsp;· <span>Brookings</span>&nbsp;· <span>Reason</span>&nbsp;· <span>Education Week</span></p>
-    <a id="cited-all" href="news.html">All mentions →</a>
+    <p class="label">Published, quoted, or cited by</p>
+    <p><span>The New York Times</span>&nbsp;· <span>The Wall Street Journal</span>&nbsp;· <span>ABC News</span>&nbsp;· <span>Washington Post</span>&nbsp;· <span>Congressional Research Service</span>&nbsp;· <span>Brookings</span>&nbsp;· <span>US Department of Education</span>&nbsp;· <span>Psychiatric Services (peer-reviewed)</span>&nbsp;· <span>The Free Press</span>&nbsp;· <span>RealClearPolitics</span>&nbsp;· <span>Reason</span>&nbsp;· <span>New York Post</span>&nbsp;· <span>New York Daily News</span>&nbsp;· <span>The Hill</span>&nbsp;· <span>National Review</span>&nbsp;· <a href="news.html">… see more</a></p>
   </div>
 
   <div class="intro">
@@ -152,7 +151,6 @@ for (const kind of ["writing", "research", "media"]) {
   link.textContent = link.textContent.replace("See all", `See all ${all.length}`);
 }
 document.getElementById("content-list").replaceChildren(...worksOf("content").map(renderRow));
-document.getElementById("cited-all").textContent = `All ${worksOf("mention").length} mentions →`;
 
 /* Contact form: posts to FORM_ENDPOINT. Until one is set, it says so plainly. */
 document.getElementById("contact-form").addEventListener("submit", async (e) => {

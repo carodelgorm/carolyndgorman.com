@@ -106,7 +106,7 @@ h1 {
 .cited .label { margin: 0; }
 .cited p:not(.label) { margin: 0; font-family: var(--f-display); font-size: 1.0625rem; color: var(--muted); }
 .cited p span { white-space: nowrap; }
-.cited a { color: var(--accent); font-size: 0.9375rem; text-decoration: none; white-space: nowrap; }
+.cited a { color: var(--accent); font-size: inherit; text-decoration: none; white-space: nowrap; }
 .cited a:hover { text-decoration: underline; }
 
 .label { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
