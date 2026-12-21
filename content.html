@@ -3,42 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Content · Carolyn D. Gorman</title>
-<meta name="claude:search" content="List of data assets, databases and interactive tools she has built, each linking out to the tool. Clean list layout. Also called a projects or portfolio page.">
+<title>Tools & Data · Carolyn D. Gorman</title>
+<meta name="description" content="Databases and interactive tools built by Carolyn D. Gorman on U.S. mental illness policy.">
+<meta name="claude:search" content="List of data assets, databases and interactive tools she has built, each linking out to the tool. Minimal list layout. Also called a projects or data page.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site.css">
-<style>
-  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  body { margin: 0; }
-</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="wordmark" href="./">Carolyn D. Gorman</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="archive.html#writing">Writing</a>
-      <a href="archive.html#research">Research</a>
-      <a href="archive.html#media">Media</a>
-      <a href="content.html" aria-current="page">Content</a>
-      <a href="news.html">In the News</a>
-      <a href="./#contact">Contact</a>
+    <button class="menu-btn" type="button" popovertarget="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <nav class="nav" id="site-nav" popover aria-label="Site">
+      <button class="close" type="button" popovertarget="site-nav" popovertargetaction="hide">Close</button>
+      <a onclick="if(this.closest('[popover]').matches(':popover-open'))this.closest('[popover]').hidePopover()" href="archive.html">Work</a>
+      <a onclick="if(this.closest('[popover]').matches(':popover-open'))this.closest('[popover]').hidePopover()" href="content.html" aria-current="page">Tools &amp; Data</a>
+      <a onclick="if(this.closest('[popover]').matches(':popover-open'))this.closest('[popover]').hidePopover()" href="news.html">In the News</a>
+      <a onclick="if(this.closest('[popover]').matches(':popover-open'))this.closest('[popover]').hidePopover()" href="./#contact">Contact</a>
     </nav>
   </header>
 
   <section class="page-head">
-    <h1>Content</h1>
-    <p>Data assets, databases, and interactive tools I’ve built.</p>
+    <h1>Tools &amp; Data</h1>
+    <p>Databases and interactive tools I’ve built.</p>
   </section>
 
-  <div id="results" style="margin-top: 20px"></div>
+  <div id="results" style="margin-top: 32px"></div>
 
   <footer>
-    <span>© 2026 Carolyn D. Gorman</span>
-    <span>Views are my own.</span>
+    <span>© 2026 Carolyn D. Gorman. Views are my own.</span>
+    <span><a href="https://x.com/CarolynGorman_" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/in/gormancarolyn/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.youtube.com/@carolyndgorman" target="_blank" rel="noopener">YouTube</a></span>
   </footer>
 </div>
 
