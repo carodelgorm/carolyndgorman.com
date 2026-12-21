@@ -166,6 +166,7 @@ const WORKS = [
   /* ---------- In the News (others quoting, citing, or mentioning my work) ----------
 
      note pattern: "I’m quoted|cited|excerpted|recommended|mentioned on <topic>." Add (“<my piece>”) when a specific piece is cited. */
+  { kind: "mention", date: "2026-12-18", tag: "Triad", title: "HRSA’s New Projections: Fewer Counselors and Psychologists in 2039 Than Today, Against Far Higher Demand", note: "I’m quoted on the mental health workforce (“The Imaginary Mental-Health Workforce Shortage”).", url: "https://www.triadhq.com/blog/hrsa-workforce-projections-2039-behavioral-health#the-case-that-the-shortage-is-overstated" },
   { kind: "mention", date: "2026-12-15", tag: "RealClearEnergy", title: "Could AI Anxiety Be Contagious?", note: "I’m cited on AI anxiety (“Could AI Anxiety Be Contagious?”).", url: "https://www.realclearenergy.org/2026/12/15/could_ai_anxiety_be_contagious_1225185.html" },
   { kind: "mention", date: "2026-12-04", tag: "Behavioral Healthcare Network", title: "The Imaginary Mental-Health Workforce Shortage", note: "I’m excerpted on the mental health workforce (“The Imaginary Mental-Health Workforce Shortage”).", url: "https://www.bhnet.org/90048/the-imaginary-mental-health-workforce-shortage/" },
   { kind: "mention", date: "2026-11-26", tag: "RealClearEducation", title: "Could AI Anxiety Be Contagious?", note: "I’m cited on AI anxiety (“Could AI Anxiety Be Contagious?”).", url: "https://www.realcleareducation.com/2026/11/26/could_ai_anxiety_be_contagious_1223584.html" },
