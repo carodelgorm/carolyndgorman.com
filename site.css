@@ -124,12 +124,8 @@ h1 {
 
 /* Sections */
 section.block { padding-block: 64px 0; scroll-margin-top: 16px; }
-h2 { font-family: var(--f-display); font-weight: 500; font-size: clamp(1.75rem, 4vw, 2.25rem); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 8px; }
-.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.9375rem; max-width: var(--measure); }
-.outlets { margin: 0 0 20px; font-size: 0.9375rem; color: var(--muted); line-height: 1.8; }
-.outlets a { text-decoration: none; color: var(--ink); white-space: nowrap; }
-.outlets a:hover { color: var(--accent); text-decoration: underline; }
-.outlets .sep { color: var(--faint); }
+h2 { font-family: var(--f-display); font-weight: 500; font-size: clamp(1.75rem, 4vw, 2.25rem); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 14px; }
+.sub { margin: -6px 0 20px; color: var(--muted); font-size: 0.9375rem; max-width: var(--measure); }
 
 /* Lists of work: date · outlet, then the title, then the note */
 .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }

@@ -30,7 +30,7 @@
     <div>
       <h1>Carolyn D. Gorman</h1>
       <p class="role">Fellow, Manhattan Institute · Mental illness policy</p>
-      <p class="lede">I’m a researcher, writer, and data analyst studying how public policy in the U.S. affects people with serious mental illness.</p>
+      <p class="lede">I’m a researcher studying how public policy in the U.S. affects people with serious mental illness.</p>
       <div class="actions">
         <a class="btn primary" href="archive.html">Browse my work</a>
         <a class="btn secondary" href="#contact">Media &amp; speaking requests</a>
@@ -67,7 +67,6 @@
 
   <section class="block" id="writing" aria-labelledby="writing-h">
     <h2 id="writing-h">Select Essays &amp; Articles</h2>
-    <p class="outlets" id="venues"></p>
     <ol class="index" id="writing-list"></ol>
     <a class="see-all" id="writing-all" href="archive.html#writing">See all essays &amp; articles →</a>
   </section>
@@ -133,16 +132,6 @@
 <script>
 /* Your work lives in works.js. Mark an item featured: true to show it here. */
 const FORM_ENDPOINT = "https://formspree.io/f/xbgyzodg";
-
-/* Published in: every outlet, most-published first; each opens the archive filtered to it. */
-const outletCounts = new Map();
-WORKS.filter(w => w.kind === "writing").forEach(w => outletCounts.set(w.tag, (outletCounts.get(w.tag) || 0) + 1));
-const outletLinks = [...outletCounts.keys()]
-  .sort((a, b) => outletCounts.get(b) - outletCounts.get(a) || a.localeCompare(b))
-  .map(tag => { const a = document.createElement("a"); a.href = `archive.html#${outletSlug(tag)}`; a.textContent = tag; return a; });
-/* A non-breaking space before each dot keeps it on the same line as the outlet before it. */
-const sep = () => { const s = document.createElement("span"); s.className = "sep"; s.textContent = " · "; return s; };
-document.getElementById("venues").replaceChildren("Published in ", ...outletLinks.flatMap((a, i) => i ? [sep(), a] : [a]));
 
 for (const kind of ["writing", "research", "media"]) {
   const all = worksOf(kind);
