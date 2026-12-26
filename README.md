@@ -7,4 +7,4 @@ Personal website of Carolyn D. Gorman, served by GitHub Pages.
 - `site.css` is the shared design.
 - The contact form sends to Formspree.
 
-Catch-up sweep: 2026, 2025, 2024, 2023, 2022 done; next 2021
+Catch-up sweep: 2026, 2025, 2024, 2023, 2022, 2021 done; next 2020
