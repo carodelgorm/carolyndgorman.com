@@ -97,6 +97,7 @@ const WORKS = [
   { kind: "writing", date: "2018-05-18", tag: "Wall Street Journal", title: "The Case to Bring Back the Asylum", url: "https://www.wsj.com/articles/the-case-to-bring-back-the-asylum-1526658277", featured: true },
   { kind: "writing", date: "2018-05-10", tag: "City Journal", title: "De Blasio Dithers on Mental Illness", with: "DJ Jaffe", url: "https://www.city-journal.org/article/de-blasio-dithers-on-mental-illness" },
   { kind: "writing", date: "2018-04-05", tag: "New York Post", title: "City’s Failings Are to Blame for Fatal Police Shooting of Bipolar Man", with: "DJ Jaffe", url: "https://nypost.com/2018/04/05/citys-failings-are-to-blame-for-fatal-police-shooting-of-bipolar-man/" },
+  { kind: "writing", date: "2017-12-18", tag: "The Hill", title: "Federal Policy Is Changing for the Better on Mental Health", url: "https://thehill.com/opinion/healthcare/365419-federal-policy-is-changing-for-the-better-on-mental-health" },
   { kind: "writing", date: "2017-09-15", tag: "New York Post", title: "Stop Dumping the Mental-Health Crises on Cops", with: "Stephen Eide", url: "https://nypost.com/2017/09/15/stop-dumping-the-mental-health-crises-on-cops/" },
   { kind: "writing", date: "2018-01-05", tag: "New York Daily News", title: "New York Must Do More to Help the Mentally Ill Before Tragedy", with: "DJ Jaffe", url: "https://www.nydailynews.com/new-york/n-y-mentally-ill-tragedy-article-1.3738567" },
 
